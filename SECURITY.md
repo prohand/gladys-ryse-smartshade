@@ -27,5 +27,11 @@ once users can update.
 In scope: the code of this repository and the Docker image it publishes.
 
 Out of scope: Gladys Assistant itself (report to
-[GladysAssistant/Gladys](https://github.com/GladysAssistant/Gladys/security)) and
-the third-party services and APIs this integration talks to.
+[GladysAssistant/Gladys](https://github.com/GladysAssistant/Gladys/security)),
+the `ryse_mqtt` Bluetooth bridge (report to
+[its repository](https://github.com/ibielopolskyi/ryse_mqtt)), your MQTT broker and
+the Ryse SmartShade firmware.
+
+Note that the integration keeps the MQTT password in the Gladys configuration
+only (a `secret` field, never sent back to the browser) and never writes it to
+its logs.

@@ -32,12 +32,15 @@ pushing.
 
 ```
 index.js                          SDK wiring only: handlers registered before connect()
-src/devices/index.js              registry of the device blueprints + dispatch helpers
-src/devices/<type>.js             one device type per file (buildDevice, onPoll, onSetValue...)
+src/service.js                    MQTT link to the Ryse bridge <-> Gladys (states, badges, events, commands)
+src/mqtt.js                       minimal MQTT 3.1.1 client (node:net / node:tls)
+src/ryse.js                       bridge topics, payloads and Bluetooth addresses
+src/devices/index.js              shade registry (bridge + config, persisted in /data/shades.json)
+src/devices/shade.js              shade device payload (shutter position + state)
+src/actions.js                    manifest `actions` handlers (Configuration screen buttons)
 src/scenes.js                     scene action handlers (manifest `scene_actions`)
 src/widgets.js                    dashboard widget handlers (manifest `widgets`)
 src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults) + normalization
-src/weather.js                    example driver (Open-Meteo)
 gladys-assistant-integration.json manifest: name, config_schema, actions, image...
 docs/en.md, docs/fr.md            user documentation, re-hosted by Gladys (mandatory)
 test/                             node --test, against the SDK's fake Gladys (integration-sdk/testing)

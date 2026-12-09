@@ -2,32 +2,34 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizeConfig, DEFAULT_CONFIG } from '../src/config.js';
 
-test('normalizeConfig returns the defaults when called with no argument', () => {
-  assert.deepEqual(normalizeConfig(), DEFAULT_CONFIG);
+test('normalizeConfig applies the defaults when called with no argument', () => {
+  const config = normalizeConfig();
+  for (const [key, value] of Object.entries(DEFAULT_CONFIG)) {
+    assert.equal(config[key], value, key);
+  }
+  assert.deepEqual(config.manualShades, []);
 });
 
-test('normalizeConfig keeps user values over the defaults', () => {
-  const config = normalizeConfig({ latitude: 45.5, longitude: -73.6, unit: 'fahrenheit' });
-  assert.equal(config.latitude, 45.5);
-  assert.equal(config.longitude, -73.6);
-  assert.equal(config.unit, 'fahrenheit');
+test('normalizeConfig trims the text fields and keeps the password as typed', () => {
+  const config = normalizeConfig({
+    mqtt_url: '  mqtt://broker.lan  ',
+    mqtt_username: ' gladys ',
+    mqtt_password: ' secret',
+  });
+  assert.equal(config.mqtt_url, 'mqtt://broker.lan');
+  assert.equal(config.mqtt_username, 'gladys');
+  assert.equal(config.mqtt_password, ' secret');
 });
 
-test('normalizeConfig coerces numeric strings coming from a form', () => {
-  const config = normalizeConfig({ latitude: '48.8', longitude: '2.3', poll_frequency: '600' });
-  assert.equal(config.latitude, 48.8);
-  assert.equal(config.longitude, 2.3);
-  assert.equal(config.poll_frequency, 600);
-  assert.equal(typeof config.poll_frequency, 'number');
+test('topic prefixes fall back to the defaults when empty or containing wildcards', () => {
+  assert.equal(normalizeConfig({ topic_prefix: '' }).topic_prefix, 'ryse');
+  assert.equal(normalizeConfig({ topic_prefix: 'ry/se' }).topic_prefix, 'ryse');
+  assert.equal(normalizeConfig({ discovery_prefix: '#' }).discovery_prefix, 'homeassistant');
+  assert.equal(normalizeConfig({ topic_prefix: 'blinds' }).topic_prefix, 'blinds');
 });
 
-test('normalizeConfig falls back to the default for a missing numeric field', () => {
-  const config = normalizeConfig({ unit: 'celsius' });
-  assert.equal(config.poll_frequency, DEFAULT_CONFIG.poll_frequency);
-});
-
-test('GLADYS_PREFER_LOCAL defaults to true and only an explicit false disables it', () => {
-  assert.equal(normalizeConfig().GLADYS_PREFER_LOCAL, true);
-  assert.equal(normalizeConfig({ GLADYS_PREFER_LOCAL: true }).GLADYS_PREFER_LOCAL, true);
-  assert.equal(normalizeConfig({ GLADYS_PREFER_LOCAL: false }).GLADYS_PREFER_LOCAL, false);
+test('the shade list is parsed, invalid entries set apart', () => {
+  const config = normalizeConfig({ shades: 'Office=AA:BB:CC:DD:EE:FF, typo' });
+  assert.deepEqual(config.manualShades, [{ name: 'Office', address: 'AA:BB:CC:DD:EE:FF' }]);
+  assert.deepEqual(config.invalidShades, ['typo']);
 });

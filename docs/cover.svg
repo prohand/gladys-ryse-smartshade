@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="534" viewBox="0 0 800 534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16202e"/>
+      <stop offset="1" stop-color="#25354b"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffcf7a"/>
+      <stop offset="1" stop-color="#f28c38"/>
+    </linearGradient>
+    <clipPath id="pane">
+      <rect x="92" y="132" width="236" height="270" rx="6"/>
+    </clipPath>
+  </defs>
+
+  <rect width="800" height="534" fill="url(#bg)"/>
+
+  <!-- Window: a rising sun behind a roller shade half down -->
+  <rect x="76" y="116" width="268" height="302" rx="16" fill="#0f1722" stroke="#e8edf3" stroke-width="8"/>
+  <g clip-path="url(#pane)">
+    <rect x="92" y="132" width="236" height="270" fill="url(#sky)"/>
+    <circle cx="210" cy="330" r="62" fill="#fff4dc"/>
+    <g stroke="#fff4dc" stroke-width="8" stroke-linecap="round">
+      <line x1="210" y1="244" x2="210" y2="226"/>
+      <line x1="150" y1="270" x2="137" y2="257"/>
+      <line x1="270" y1="270" x2="283" y2="257"/>
+      <line x1="124" y1="330" x2="106" y2="330"/>
+      <line x1="296" y1="330" x2="314" y2="330"/>
+    </g>
+    <!-- The shade fabric, with its slats -->
+    <rect x="92" y="132" width="236" height="118" fill="#e8edf3"/>
+    <g stroke="#c3ccd8" stroke-width="3">
+      <line x1="92" y1="162" x2="328" y2="162"/>
+      <line x1="92" y1="192" x2="328" y2="192"/>
+      <line x1="92" y1="222" x2="328" y2="222"/>
+    </g>
+    <rect x="92" y="244" width="236" height="12" fill="#9aa7b8"/>
+  </g>
+  <!-- Roller tube and bead chain motor -->
+  <rect x="64" y="100" width="292" height="26" rx="13" fill="#e8edf3"/>
+  <line x1="361" y1="132" x2="361" y2="250" stroke="#f28c38" stroke-width="9" stroke-linecap="round" stroke-dasharray="0.1 15"/>
+  <rect x="345" y="252" width="32" height="44" rx="10" fill="#f28c38"/>
+  <!-- Bluetooth waves from the motor -->
+  <g fill="none" stroke="#7fc8f8" stroke-width="6" stroke-linecap="round">
+    <path d="M 386 250 a 26 26 0 0 1 0 52"/>
+    <path d="M 400 232 a 46 46 0 0 1 0 88"/>
+  </g>
+
+  <!-- Name -->
+  <text x="452" y="232" font-family="Lato, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="92" font-weight="900" fill="#ffffff">Ryse</text>
+  <text x="452" y="316" font-family="Lato, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="60" font-weight="700" fill="#f5a64a">SmartShade</text>
+  <text x="454" y="366" font-family="Lato, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="25" fill="#c3ccd8">Shade motors · local control</text>
+  <text x="454" y="400" font-family="Lato, 'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="25" fill="#c3ccd8">for Gladys Assistant</text>
+</svg>
