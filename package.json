@@ -1,6 +1,6 @@
 {
   "name": "gladys-ryse-smartshade",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Gladys Assistant integration for Ryse SmartShade motors, locally through a Bluetooth to MQTT bridge.",
   "type": "module",

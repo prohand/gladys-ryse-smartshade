@@ -8,8 +8,8 @@
     "de": "Steuern Sie Ihre Ryse-SmartShade-Rollomotoren lokal in Gladys über eine Bluetooth-MQTT-Bridge.",
     "es": "Controle sus motores de persianas Ryse SmartShade en local desde Gladys, con un puente MQTT."
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/prohand/gladys-ryse-smartshade:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/prohand/gladys-ryse-smartshade:1.1.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-ryse-smartshade/main/cover.png",
   "categories": ["appliances"],
@@ -118,7 +118,12 @@
         "de": "Topic-Präfix der Bridge",
         "es": "Prefijo de los topics del puente"
       },
-      "placeholder": { "en": "ryse", "fr": "ryse", "de": "ryse", "es": "ryse" },
+      "placeholder": {
+        "en": "ryse",
+        "fr": "ryse",
+        "de": "ryse",
+        "es": "ryse"
+      },
       "required": false,
       "default": "ryse"
     },
@@ -208,7 +213,12 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Shade", "fr": "Store", "de": "Rollo", "es": "Persiana" }
+          "label": {
+            "en": "Shade",
+            "fr": "Store",
+            "de": "Rollo",
+            "es": "Persiana"
+          }
         },
         {
           "key": "state",
@@ -302,7 +312,12 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Shade", "fr": "Store", "de": "Rollo", "es": "Persiana" }
+          "label": {
+            "en": "Shade",
+            "fr": "Store",
+            "de": "Rollo",
+            "es": "Persiana"
+          }
         },
         {
           "key": "availability",
