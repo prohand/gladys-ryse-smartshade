@@ -3,176 +3,466 @@
   "type": "device",
   "name": "Ryse SmartShade",
   "description": {
-    "en": "Moteurs de stores Ryse",
-    "fr": "Intégration Ryse SmartShade pour Gladys Assistant.",
-    "de": "Ryse SmartShade-Integration für Gladys Assistant.",
-    "es": "Integración de Ryse SmartShade para Gladys Assistant."
+    "en": "Control your Ryse SmartShade motors locally from Gladys, through a Bluetooth to MQTT bridge.",
+    "fr": "Pilotez vos moteurs de stores Ryse SmartShade en local depuis Gladys, via une passerelle MQTT.",
+    "de": "Steuern Sie Ihre Ryse-SmartShade-Rollomotoren lokal in Gladys über eine Bluetooth-MQTT-Bridge.",
+    "es": "Controle sus motores de persianas Ryse SmartShade en local desde Gladys, con un puente MQTT."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/prohand/gladys-ryse-smartshade:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-ryse-smartshade/main/cover.png",
-  "categories": ["lighting"],
-  "transports": ["local", "cloud"],
+  "categories": ["appliances"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Ryse SmartShade motors speak Bluetooth, which Gladys integrations cannot reach directly. Run the ryse_mqtt bridge on a machine with Bluetooth close to your shades (a Raspberry Pi, for example), pointed at your MQTT broker, then enter that broker below. The shades show up in the Discovery tab as soon as the bridge announces them.",
+        "fr": "Les moteurs Ryse SmartShade communiquent en Bluetooth, que les intégrations Gladys ne peuvent pas utiliser directement. Lancez la passerelle ryse_mqtt sur une machine équipée de Bluetooth proche de vos stores (un Raspberry Pi par exemple), reliée à votre broker MQTT, puis saisissez ce broker ci-dessous. Les stores apparaissent dans l'onglet Découverte dès que la passerelle les annonce.",
+        "de": "Ryse-SmartShade-Motoren kommunizieren per Bluetooth, das Gladys-Integrationen nicht direkt nutzen können. Starten Sie die Bridge ryse_mqtt auf einem Rechner mit Bluetooth in der Nähe Ihrer Rollos (zum Beispiel einem Raspberry Pi), verbunden mit Ihrem MQTT-Broker, und tragen Sie diesen Broker unten ein. Die Rollos erscheinen im Tab Erkennung, sobald die Bridge sie meldet.",
+        "es": "Los motores Ryse SmartShade se comunican por Bluetooth, al que las integraciones de Gladys no pueden acceder directamente. Ejecute el puente ryse_mqtt en un equipo con Bluetooth cerca de sus persianas (una Raspberry Pi, por ejemplo), conectado a su broker MQTT, e introduzca ese broker a continuación. Las persianas aparecen en la pestaña Descubrimiento en cuanto el puente las anuncia."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://github.com/ibielopolskyi/ryse_mqtt",
+          "label": {
+            "en": "ryse_mqtt bridge",
+            "fr": "Passerelle ryse_mqtt",
+            "de": "Bridge ryse_mqtt",
+            "es": "Puente ryse_mqtt"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "mqtt_url",
+      "type": "string",
+      "label": {
+        "en": "MQTT broker address",
+        "fr": "Adresse du broker MQTT",
+        "de": "Adresse des MQTT-Brokers",
+        "es": "Dirección del broker MQTT"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "The broker the bridge publishes to: mqtt://host:1883, or mqtts:// for TLS. Gladys' own broker answers on the address of the Gladys machine.",
+        "fr": "Le broker sur lequel publie la passerelle : mqtt://hôte:1883, ou mqtts:// pour TLS. Le broker de Gladys répond à l'adresse de la machine Gladys.",
+        "de": "Der Broker, an den die Bridge sendet: mqtt://host:1883 oder mqtts:// für TLS. Der Broker von Gladys antwortet unter der Adresse des Gladys-Rechners.",
+        "es": "El broker en el que publica el puente: mqtt://host:1883, o mqtts:// para TLS. El broker de Gladys responde en la dirección del equipo de Gladys."
+      },
+      "placeholder": {
+        "en": "e.g. mqtt://192.168.1.20:1883",
+        "fr": "ex. mqtt://192.168.1.20:1883",
+        "de": "z. B. mqtt://192.168.1.20:1883",
+        "es": "p. ej. mqtt://192.168.1.20:1883"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "mqtt_username",
+      "type": "string",
+      "label": {
+        "en": "MQTT user name",
+        "fr": "Utilisateur MQTT",
+        "de": "MQTT-Benutzername",
+        "es": "Usuario MQTT"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "Leave empty if the broker accepts anonymous clients.",
+        "fr": "Laissez vide si le broker accepte les clients anonymes.",
+        "de": "Leer lassen, wenn der Broker anonyme Clients zulässt.",
+        "es": "Déjelo vacío si el broker acepta clientes anónimos."
+      },
+      "required": false
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "mqtt_password",
+      "type": "secret",
+      "label": {
+        "en": "MQTT password",
+        "fr": "Mot de passe MQTT",
+        "de": "MQTT-Passwort",
+        "es": "Contraseña MQTT"
+      },
+      "required": false
+    },
+    {
+      "key": "advanced",
+      "type": "section",
+      "label": {
+        "en": "Bridge settings",
+        "fr": "Réglages de la passerelle",
+        "de": "Bridge-Einstellungen",
+        "es": "Ajustes del puente"
+      },
+      "description": {
+        "en": "Keep the defaults unless you changed them in the bridge configuration.",
+        "fr": "Gardez les valeurs par défaut sauf si vous les avez changées dans la configuration de la passerelle.",
+        "de": "Behalten Sie die Standardwerte, sofern Sie sie in der Bridge-Konfiguration nicht geändert haben.",
+        "es": "Mantenga los valores por defecto salvo si los cambió en la configuración del puente."
+      }
+    },
+    {
+      "key": "topic_prefix",
+      "type": "string",
+      "label": {
+        "en": "Bridge topic prefix",
+        "fr": "Préfixe des topics de la passerelle",
+        "de": "Topic-Präfix der Bridge",
+        "es": "Prefijo de los topics del puente"
+      },
+      "placeholder": { "en": "ryse", "fr": "ryse", "de": "ryse", "es": "ryse" },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": "ryse"
     },
     {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "key": "discovery_prefix",
+      "type": "string",
+      "label": {
+        "en": "Discovery topic prefix",
+        "fr": "Préfixe des topics de découverte",
+        "de": "Topic-Präfix der Erkennung",
+        "es": "Prefijo de los topics de descubrimiento"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "The discovery_prefix of the bridge configuration.",
+        "fr": "Le discovery_prefix de la configuration de la passerelle.",
+        "de": "Das discovery_prefix der Bridge-Konfiguration.",
+        "es": "El discovery_prefix de la configuración del puente."
+      },
+      "placeholder": {
+        "en": "homeassistant",
+        "fr": "homeassistant",
+        "de": "homeassistant",
+        "es": "homeassistant"
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": "homeassistant"
+    },
+    {
+      "key": "shades",
+      "type": "string",
+      "label": {
+        "en": "Shades (optional)",
+        "fr": "Stores (facultatif)",
+        "de": "Rollos (optional)",
+        "es": "Persianas (opcional)"
+      },
+      "description": {
+        "en": "Shades to add without waiting for the bridge to announce them, and their names: Name=Bluetooth address, separated by commas.",
+        "fr": "Stores à ajouter sans attendre que la passerelle les annonce, avec leur nom : Nom=adresse Bluetooth, séparés par des virgules.",
+        "de": "Rollos, die ohne Meldung der Bridge hinzugefügt werden, mit Namen: Name=Bluetooth-Adresse, durch Kommas getrennt.",
+        "es": "Persianas que añadir sin esperar a que el puente las anuncie, con su nombre: Nombre=dirección Bluetooth, separadas por comas."
+      },
+      "placeholder": {
+        "en": "Living room=AA:BB:CC:DD:EE:FF, Bedroom=11:22:33:44:55:66",
+        "fr": "Salon=AA:BB:CC:DD:EE:FF, Chambre=11:22:33:44:55:66",
+        "de": "Wohnzimmer=AA:BB:CC:DD:EE:FF, Schlafzimmer=11:22:33:44:55:66",
+        "es": "Salón=AA:BB:CC:DD:EE:FF, Dormitorio=11:22:33:44:55:66"
+      },
+      "required": false
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the MQTT connection",
+        "fr": "Tester la connexion MQTT",
+        "de": "MQTT-Verbindung testen",
+        "es": "Probar la conexión MQTT"
+      },
+      "description": {
+        "en": "Checks the broker connection and counts the shades the bridge reported.",
+        "fr": "Vérifie la connexion au broker et compte les stores annoncés par la passerelle.",
+        "de": "Prüft die Verbindung zum Broker und zählt die von der Bridge gemeldeten Rollos.",
+        "es": "Comprueba la conexión con el broker y cuenta las persianas anunciadas por el puente."
+      },
+      "timeout_seconds": 20
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "shade_moved",
+      "label": {
+        "en": "A shade finished moving",
+        "fr": "Un store a fini de bouger",
+        "de": "Ein Rollo hat angehalten",
+        "es": "Una persiana terminó de moverse"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A shade stopped after a movement, whether it came from Gladys, the Ryse app or a remote.",
+        "fr": "Un store s'est arrêté après un mouvement, lancé par Gladys, l'application Ryse ou une télécommande.",
+        "de": "Ein Rollo hat nach einer Bewegung angehalten, ausgelöst von Gladys, der Ryse-App oder einer Fernbedienung.",
+        "es": "Una persiana se detuvo tras un movimiento, lanzado por Gladys, la app Ryse o un mando."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": { "en": "Shade", "fr": "Store", "de": "Rollo", "es": "Persiana" }
         },
         {
-          "key": "target",
+          "key": "state",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Final position",
+            "fr": "Position finale",
+            "de": "Endposition",
+            "es": "Posición final"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "open",
+              "label": {
+                "en": "Fully open",
+                "fr": "Complètement ouvert",
+                "de": "Ganz offen",
+                "es": "Totalmente abierta"
+              }
+            },
+            {
+              "value": "closed",
+              "label": {
+                "en": "Fully closed",
+                "fr": "Complètement fermé",
+                "de": "Ganz geschlossen",
+                "es": "Totalmente cerrada"
+              }
+            },
+            {
+              "value": "partial",
+              "label": {
+                "en": "Partly open",
+                "fr": "Partiellement ouvert",
+                "de": "Teilweise offen",
+                "es": "Parcialmente abierta"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "position",
+          "type": "number",
+          "label": {
+            "en": "Position (%)",
+            "fr": "Position (%)",
+            "de": "Position (%)",
+            "es": "Posición (%)"
+          }
+        },
+        {
+          "key": "previous_position",
+          "type": "number",
+          "label": {
+            "en": "Previous position (%)",
+            "fr": "Position précédente (%)",
+            "de": "Vorherige Position (%)",
+            "es": "Posición anterior (%)"
+          }
+        },
+        {
+          "key": "state",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Final position (open, closed, partial)",
+            "fr": "Position finale (open, closed, partial)",
+            "de": "Endposition (open, closed, partial)",
+            "es": "Posición final (open, closed, partial)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "shade_availability_changed",
+      "label": {
+        "en": "Shade reachability changed",
+        "fr": "Joignabilité d'un store changée",
+        "de": "Erreichbarkeit eines Rollos geändert",
+        "es": "Cambio de accesibilidad de persiana"
+      },
+      "description": {
+        "en": "The bridge lost or regained the Bluetooth link to a shade (out of range, flat battery…).",
+        "fr": "La passerelle a perdu ou retrouvé le lien Bluetooth avec un store (hors de portée, batterie vide…).",
+        "de": "Die Bridge hat die Bluetooth-Verbindung zu einem Rollo verloren oder wiederhergestellt (außer Reichweite, Akku leer…).",
+        "es": "El puente perdió o recuperó el enlace Bluetooth con una persiana (fuera de alcance, batería agotada…)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": { "en": "Shade", "fr": "Store", "de": "Rollo", "es": "Persiana" }
+        },
+        {
+          "key": "availability",
+          "type": "select",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
+          "options": [
+            {
+              "value": "offline",
+              "label": {
+                "en": "Unreachable",
+                "fr": "Injoignable",
+                "de": "Nicht erreichbar",
+                "es": "Inaccesible"
+              }
+            },
+            {
+              "value": "online",
+              "label": {
+                "en": "Reachable again",
+                "fr": "De nouveau joignable",
+                "de": "Wieder erreichbar",
+                "es": "De nuevo accesible"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "availability",
+          "type": "string",
+          "label": {
+            "en": "New state (online, offline)",
+            "fr": "Nouvel état (online, offline)",
+            "de": "Neuer Zustand (online, offline)",
+            "es": "Nuevo estado (online, offline)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "set_shades_position",
+      "label": {
+        "en": "Move shades to a position",
+        "fr": "Mettre des stores en position",
+        "de": "Rollos auf Position fahren",
+        "es": "Mover persianas a una posición"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Sends several shades, or all of them, to the same position (0 = closed, 100 = open).",
+        "fr": "Envoie plusieurs stores, ou tous, à la même position (0 = fermé, 100 = ouvert).",
+        "de": "Fährt mehrere oder alle Rollos auf dieselbe Position (0 = geschlossen, 100 = offen).",
+        "es": "Lleva varias persianas, o todas, a la misma posición (0 = cerrada, 100 = abierta)."
       },
       "timeout_seconds": 15,
       "fields": [
         {
-          "key": "device",
-          "type": "select",
+          "key": "shades",
+          "type": "multi_select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "label": {
+            "en": "Shades (none = all)",
+            "fr": "Stores (aucun = tous)",
+            "de": "Rollos (keine = alle)",
+            "es": "Persianas (ninguna = todas)"
+          }
+        },
+        {
+          "key": "position",
+          "type": "number",
+          "label": {
+            "en": "Position (%)",
+            "fr": "Position (%)",
+            "de": "Position (%)",
+            "es": "Posición (%)"
+          },
+          "required": true,
+          "default": 100,
+          "min": 0,
+          "max": 100
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "commanded",
+          "type": "number",
+          "label": {
+            "en": "Shades commanded",
+            "fr": "Stores commandés",
+            "de": "Angesteuerte Rollos",
+            "es": "Persianas accionadas"
+          }
+        }
+      ]
+    },
+    {
+      "key": "stop_shades",
+      "label": {
+        "en": "Stop shades",
+        "fr": "Arrêter des stores",
+        "de": "Rollos anhalten",
+        "es": "Detener persianas"
+      },
+      "description": {
+        "en": "Stops several shades, or all of them, by sending them back to their last reported position.",
+        "fr": "Arrête plusieurs stores, ou tous, en les renvoyant à leur dernière position connue.",
+        "de": "Hält mehrere oder alle Rollos an, indem sie auf ihre zuletzt gemeldete Position fahren.",
+        "es": "Detiene varias persianas, o todas, devolviéndolas a su última posición conocida."
+      },
+      "timeout_seconds": 15,
+      "fields": [
+        {
+          "key": "shades",
+          "type": "multi_select",
+          "source": "devices",
+          "label": {
+            "en": "Shades (none = all)",
+            "fr": "Stores (aucun = tous)",
+            "de": "Rollos (keine = alle)",
+            "es": "Persianas (ninguna = todas)"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "commanded",
+          "type": "number",
+          "label": {
+            "en": "Shades commanded",
+            "fr": "Stores commandés",
+            "de": "Angesteuerte Rollos",
+            "es": "Persianas accionadas"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "ryse_shades",
+      "label": {
+        "en": "Ryse shades",
+        "fr": "Stores Ryse",
+        "de": "Ryse-Rollos",
+        "es": "Persianas Ryse"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Live position of each shade, bridge link, and open all / close all buttons.",
+        "fr": "Position en direct de chaque store, lien avec la passerelle, boutons tout ouvrir / tout fermer.",
+        "de": "Live-Position jedes Rollos, Bridge-Verbindung, Tasten Alle öffnen / Alle schließen.",
+        "es": "Posición en directo de cada persiana, enlace del puente y botones abrir / cerrar todas."
+      },
+      "icon": "sun",
       "action_timeout_seconds": 15
     }
   ]

@@ -2,7 +2,7 @@
   "name": "gladys-ryse-smartshade",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Gladys Assistant integration for Ryse SmartShade motors, locally through a Bluetooth to MQTT bridge.",
   "type": "module",
   "main": "index.js",
   "scripts": {
